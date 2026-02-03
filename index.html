@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>אטלס אנטומיה למאמנים - מכון וינגייט</title>
+    <style>
+        :root {
+            --primary: #4a90e2;
+            --secondary: #50e3c2;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --accent: #e74c3c;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), #357abd);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            padding: 8px 20px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* Sections */
+        .section-title {
+            text-align: center;
+            margin: 50px 0 30px;
+            color: var(--dark);
+            font-size: 2.2rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .anatomy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .legend-box {
+            background: #f8f9fa;
+            border-right: 4px solid var(--accent);
+            padding: 12px;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .legend-box ul { list-style: none; padding: 0; }
+        .legend-box li { margin-bottom: 5px; }
+        .legend-box strong { color: var(--accent); }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+            border-top: 5px solid var(--primary);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 250px;
+            object-fit: contain;
+            background-color: #fff;
+            border-bottom: 1px solid #eee;
+            padding: 10px;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .muscle-details {
+            list-style: none;
+        }
+
+        .muscle-details li {
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+
+        .label {
+            font-weight: 700;
+            color: var(--dark);
+            display: block;
+            margin-bottom: 3px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .origin .label { color: #e67e22; }
+        .insertion .label { color: #27ae60; }
+        .action .label { color: #8e44ad; }
+
+        /* Bone Section Styling */
+        .bone-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .bone-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            max-width: 300px;
+        }
+
+        .bone-card img {
+            max-width: 100%;
+            border-radius: 5px;
+        }
+
+        .bone-card h4 {
+            margin-top: 10px;
+            color: var(--dark);
+        }
+
+        /* Tables for Summary */
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            margin-top: 20px;
+        }
+
+        .summary-table th, .summary-table td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid #eee;
+        }
+
+        .summary-table th {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .summary-table tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2rem; }
+            .anatomy-grid { grid-template-columns: 1fr; }
+            nav { justify-content: flex-start; overflow-x: auto; white-space: nowrap; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>אטלס אנטומיה וקינזיולוגיה</h1>
+    <p>מבוסס על חומרי הלימוד של מכון וינגייט | גוף האדם בתנועה</p>
+</header>
+
+<nav>
+    <a href="#skeletal">מערכת השלד</a>
+    <a href="#upper_body">פלג גוף עליון</a>
+    <a href="#core">שרירי הליבה והגב</a>
+    <a href="#lower_body">פלג גוף תחתון</a>
+</nav>
+
+<div class="container">
+
+    <section id="skeletal">
+        <h2 class="section-title">🦴 מערכת השלד (Skeletal System)</h2>
+        
+        <div class="highlight-box" style="background: #e8f4fd; padding: 20px; border-radius: 8px; margin-bottom: 30px; border-right: 4px solid var(--primary);">
+            <p><strong>הידעת?</strong> השלד מספק את המנופים לתנועה. שרירים מתחברים לעצמות בנקודות ספציפיות (זיזים, גבשושיות) כדי לייצר כוח.</p>
+        </div>
+
+        <h3>עמוד השדרה (Vertebral Column)</h3>
+        <div class="bone-container">
+            <div class="bone-card">
+                <img src="c1.png" alt="חוליית אטלס C1">
+                <h4>C1 - Atlas (אטלס)</h4>
+                <p>החוליה הראשונה, נושאת את הגולגולת. חסרת גוף חוליה.</p>
+            </div>
+            <div class="bone-card">
+                <img src="c2.png" alt="חוליית ציר C2">
+                <h4>C2 - Axis (ציר)</h4>
+                <p>בעלת "שן" (Dens) המאפשרת את סיבוב הראש.</p>
+            </div>
+            <div class="bone-card">
+                <img src="body.png" alt="מבנה חוליה כללי">
+                <h4>מבנה חוליה טיפוסית</h4>
+                <p>גוף החוליה, קשת, זיזים רוחביים וזיז אחורי.</p>
+                <div class="legend-box" dir="rtl">
+    <h3>גוף החוליה – Body</h3>
+    <p>
+        גוף החוליה הוא החלק הקדמי והמסיבי של החוליה. הוא מסומן בספרה <strong>1</strong>,
+        ממוקם בחלקה הקדמי ונבחן במבט קדמי.
+        גודלו משתנה בהתאם לאזור בעמוד השדרה – קטן בצוואר, גדול בגב ובמותן.
+    </p>
+
+    <h3>הזיזים הרוחביים – Transverse Processes</h3>
+    <p>
+        מסומנים בספרות <strong>2–3</strong>. משמשים כמנופים לתנועה ונקודות אחיזה
+        לשרירים ולרצועות המניעים ומגבילים את עמוד השדרה.
+    </p>
+
+    <h3>נקב החוליה – Vertebral Foramen</h3>
+    <p>
+        מסומן בספרה <strong>4</strong>. חלל המכיל את חוט השדרה
+        (<em>Spinal Cord</em>).
+    </p>
+
+    <h3>המשטחים המפרקיים – Articular Processes</h3>
+    <p>
+        מסומנים בספרה <strong>5</strong>. ארבעה בכל חוליה – שניים עליונים ושניים תחתונים.
+        יוצרים מפרקים סינוביאליים ומגבילים את כיוון התנועה בין החוליות.
+    </p>
+
+    <h3>הזיז האחורי – Spinous Process</h3>
+    <p>
+        מסומן בספרה <strong>6</strong>. מבנה גרמי ארוך וצר הניתן למישוש.
+    </p>
+</div>
+
+            </div>
+        </div>
+
+        <h3>עצמות הגפיים</h3>
+        <div class="anatomy-grid">
+            <div class="card">
+                <img src="Anterior_scapula.png" alt="שכמה במבט קדמי" class="card-image">
+                <div class="card-content">
+                    <h3>Scapula (שכמה) - קדמי</h3>
+                    <p>כוללת את ה-Subscapular Fossa וה-Coracoid Process.</p>
+                    <div class="legend-box" dir="rtl">
+    <h3>מבט קדמי (Anterior View)</h3>
+    <ul>
+        <li><strong>7. Coracoid Process:</strong> זיז גרמי קדמי שאליו נאחזים שרירים שונים, ביניהם <em>Biceps brachii</em>.</li>
+        <li><strong>8. Subscapular Fossa:</strong> גומה קדמית של השכמה, מונחת על הצלעות ויוצרת את המפרק <em>Scapulothoracic joint</em>.</li>
+        <li><strong>9. Glenoid Fossa:</strong> גומה מפרקית היוצרת את מפרק הכתף עם עצם הזרוע.</li>
+        <li><strong>10. Acromion:</strong> החלק הגבוה והלטרלי ביותר של השכמה.</li>
+        <li><strong>11. Medial Border:</strong> הגבול המדיאלי של השכמה.</li>
+        <li><strong>12. Lateral Border:</strong> הגבול הלטרלי של השכמה.</li>
+    </ul>
+</div>
+
+                </div>
+                
+            </div>
+            <div class="card">
+                <img src="Posterior_Scapula.png" alt="שכמה במבט אחורי" class="card-image">
+                <div class="card-content">
+                    <h3>Scapula (שכמה) - אחורי</h3>
+                    <p>כוללת את ה-Spine, Acromion, Supraspinous & Infraspinous Fossa.</p>
+                    <div class="legend-box" dir="rtl">
+    <h3>מבט פוסטריורי (Posterior View)</h3>
+    <ul>
+        <li><strong>1. Spine of Scapula:</strong> בליטה גרמית בחלקה האחורי של השכמה, המחלקת אותה לשני חלקים.</li>
+        <li><strong>2. Acromion:</strong> המשך ל־Spine בצידה הלטרלי של השכמה, ומהווה את החלק הגבוה ביותר שלה.</li>
+        <li><strong>3. Supraspinous Fossa:</strong> גומה הנמצאת מעל ה־Spine.</li>
+        <li><strong>4. Infraspinous Fossa:</strong> גומה הנמצאת מתחת ל־Spine.</li>
+        <li><strong>5. Lateral Border:</strong> הגבול הלטרלי של השכמה.</li>
+        <li><strong>6. Medial Border:</strong> הגבול המדיאלי של השכמה.</li>
+    </ul>
+</div>
+
+                </div>
+            </div>
+            <div class="card">
+                <img src="Humerus.png" alt="עצם הזרוע" class="card-image">
+                <div class="card-content">
+                    <h3>Humerus (עצם הזרוע)</h3>
+                    <p>העצם הארוכה של הזרוע. שימו לב לראש ההומרוס ולגבשושיות.</p>
+                    <div class="legend-box">
+                        <ul>
+                            <li><strong>1. Greater Tubercle:</strong> הגבשושית הגדולה (לטרלית). נקודת אחיזה ל-3 משרירי ה-Rotator Cuff.</li>
+                            <li><strong>2. Lesser Tubercle:</strong> הגבשושית הקטנה (מדיאלית). נקודת אחיזה ל-Subscapularis.</li>
+                            <li><strong>3. Deltoid Tuberosity:</strong> גבשושית במרכז העצם, נקודת האחז של שריר הדלתא.</li>
+                            <li><strong>4. Lateral Epicondyle:</strong> בולט לצד החיצוני. תחל לשרירים הפושטים של האמה.</li>
+                            <li><strong>5. Medial Epicondyle:</strong> בולט לצד הפנימי. תחל לשרירים הכופפים של האמה.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <img src="Radius+ulna.png" alt="רדיוס ואולנה" class="card-image">
+                <div class="card-content">
+                    <h3>Radius & Ulna (אמה)</h3>
+                    <p>הרדיוס (לטרלי) והאולנה (מדיאלי). יוצרות את מפרק המרפק והאמה.</p>
+                          <div class="legend-box">
+    <ul>
+        <li><strong>1. Radial Tuberosity:</strong> גבשושית בולטת בעצם הזרוע הקדמית. מהווה נקודת אחיזה לשריר <em>Biceps brachii</em>.</li>
+        <li><strong>2. Olecranon:</strong> בליטה גרמית קשיחה המהווה חלק ממפרק המרפק. אליה מתחבר השריר האחורי <em>Triceps brachii</em>.</li>
+        <li><strong>3. Ulnar Tuberosity:</strong> גבשושית קטנה שאליה מתחבר השריר <em>Brachialis</em>.</li>
+    </ul>
+</div>
+
+
+                </div>
+
+            </div>
+            <div class="card">
+                <img src="illum.png" alt="עצם הכסל" class="card-image">
+                <div class="card-content">
+                    <h3>Ilium (כסל)</h3>
+                    <p>החלק העליון והרחב של עצם האגן (Os Coxa).</p>
+                    <div class="legend-box" dir="rtl">
+    <h3>מבנה האגן – Pelvis (מבט עליון)</h3>
+    <ul>
+        <li><strong>1. Iliac Crest:</strong> הרכס הארוך של עצם ה־Ilium, משמש נקודת אחיזה לשרירים רבים, ביניהם שרירי הבטן.</li>
+        <li><strong>2. Anterior Superior Iliac Spine (ASIS):</strong> הקוץ הקדמי העליון של עצם ה־Ilium.</li>
+        <li><strong>3. Pubis:</strong> עצם החיק, החלק הקדמי־תחתון של האגן.</li>
+        <li><strong>4. Ischium:</strong> עצם השת, החלק האחורי־תחתון של האגן.</li>
+        <li><strong>5. Acetabulum:</strong> המכתש שאליו מתחבר ראש עצם הירך ויוצר את מפרק הירך.</li>
+    </ul>
+</div>
+
+                </div>
+            </div>
+            <div class="card">
+                <img src="leg_bones.png" alt="עצמות הרגל" class="card-image">
+                <div class="card-content">
+                    <h3>עצמות הרגל התחתונה</h3>
+                    <p>Femur (ירך), Tibia (שוקה), Fibula (שוקית).</p>
+                    <div class="legend-box" dir="rtl">
+    <h3>עצם הירך והרגל – מבט קדמי</h3>
+    <ul>
+        <li><strong>1. Head of Femur:</strong> ראש עצם הירך.</li>
+        <li><strong>2. Neck of Femur:</strong> צוואר עצם הירך.</li>
+        <li><strong>3. Lesser Trochanter:</strong> הטרוכנטר הקטן.</li>
+        <li><strong>4. Greater Trochanter:</strong> הטרוכנטר הגדול.</li>
+        <li><strong>5. Patellar Surface:</strong> המשטח הפטלרי, אזור המפרק עם הפיקה.</li>
+    </ul>
+
+    <h4>מבנים נוספים בעלי חשיבות</h4>
+    <ul>
+        <li><strong>6. Head of Fibula:</strong> ראש עצם השוקית.</li>
+        <li><strong>7. Tibial Tuberosity:</strong> גבשושית השוקה, נקודת אחיזה לרצועת הפיקה.</li>
+        <li><strong>8. Talus:</strong> עצם הקרסול, מתחברת ל־<em>Tibia</em> ול־<em>Fibula</em> ויוצרת את מפרק הקרסול.</li>
+    </ul>
+
+    <p>
+        מפרק הקרסול מורכב משלוש עצמות:
+        <strong>Tibia, Fibula, Talus</strong>.
+    </p>
+</div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="upper_body">
+        <h2 class="section-title">💪 שרירי פלג גוף עליון</h2>
+
+        <h3>חגורת הכתפיים והזרוע</h3>
+        <div class="anatomy-grid">
+            
+            <div class="card">
+                <img src="Trapezius.png" alt="שריר הטרפז" class="card-image">
+                <div class="card-content">
+                    <h3>Trapezius (טרפז)</h3>
+                    <ul class="muscle-details">
+                        <li class="origin"><span class="label">תחל (Origin)</span>בסיס הגולגולת, C7-T12</li>
+                        <li class="insertion"><span class="label">אחז (Insertion)</span>Clavicle (1/3 לטרלי), Acromion, Spine of Scapula</li>
+                        <li class="action"><span class="label">פעולה (Action)</span>עליון: הרמה; אמצעי: קירוב שכמות; תחתון: הורדה.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Deltoid.png" alt="שריר הדלתא" class="card-image">
+                <div class="card-content">
+                    <h3>Deltoid (דלתא/כתף)</h3>
+                    <ul class="muscle-details">
+                        <li class="origin"><span class="label">תחל (Origin)</span>Clavicle, Acromion, Spine of Scapula</li>
+                        <li class="insertion"><span class="label">אחז (Insertion)</span>Deltoid Tuberosity (בהומרוס)</li>
+                        <li class="action"><span class="label">פעולה (Action)</span>הרחקה (Abduction) - בעיקר הסיבים האמצעיים.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Pectoralis major.png" alt="שריר החזה הגדול" class="card-image">
+                <div class="card-content">
+                    <h3>Pectoralis Major (חזה גדול)</h3>
+                    <ul class="muscle-details">
+                        <li class="origin"><span class="label">תחל (Origin)</span>Clavicle (מדיאלי), Sternum, צלעות 1-6</li>
+                        <li class="insertion"><span class="label">אחז (Insertion)</span>Bicipital Groove (הומרוס)</li>
+                        <li class="action"><span class="label">פעולה (Action)</span>קירוב (Adduction), סיבוב פנימה, קירוב אופקי.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Latissimus dorsi.png" alt="רחב גבי" class="card-image">
+                <div class="card-content">
+                    <h3>Latissimus Dorsi (רחב גבי)</h3>
+                    <ul class="muscle-details">
+                        <li class="origin"><span class="label">תחל (Origin)</span>T7-L5, Sacrum, Iliac Crest, צלעות תחתונות</li>
+                        <li class="insertion"><span class="label">אחז (Insertion)</span>Bicipital Groove (הומרוס)</li>
+                        <li class="action"><span class="label">פעולה (Action)</span>פשיטת כתף, קירוב, סיבוב פנימה.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Teres major.png" alt="טרס מייג'ור" class="card-image">
+                <div class="card-content">
+                    <h3>Teres Major (עגול גדול)</h3>
+                    <ul class="muscle-details">
+                        <li class="origin"><span class="label">תחל (Origin)</span>גבול לטרלי של השכמה (תחתון)</li>
+                        <li class="insertion"><span class="label">אחז (Insertion)</span>Bicipital Groove (ליד הרחב גבי)</li>
+                        <li class="action"><span class="label">פעולה (Action)</span>מסייע לרחב הגבי (פשיטה, קירוב, סיבוב פנימה).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Serratus anterior.png" alt="משור קדמי" class="card-image">
+                <div class="card-content">
+                    <h3>Serratus Anterior (משור קדמי)</h3>
+                    <ul class="muscle-details">
+                        <li class="origin"><span class="label">תחל (Origin)</span>צלעות 1-8</li>
+                        <li class="insertion"><span class="label">אחז (Insertion)</span>גבול מדיאלי של השכמה (משטח קדמי)</li>
+                        <li class="action"><span class="label">פעולה (Action)</span>הרחקת שכמות (Protraction), הצמדת השכמה לבית החזה.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Rhomboid.png" alt="מעוינים" class="card-image">
+                <div class="card-content">
+                    <h3>Rhomboids (מעוינים)</h3>
+                    <ul class="muscle-details">
+                        <li class="origin"><span class="label">תחל (Origin)</span>C7-T5</li>
+                        <li class="insertion"><span class="label">אחז (Insertion)</span>גבול מדיאלי של השכמה</li>
+                        <li class="action"><span class="label">פעולה (Action)</span>קירוב שכמות (Retraction), סיבוב מטה.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Supraspinatus.png" alt="סופרספינטוס" class="card-image">
+                <div class="card-content">
+                    <h3>Subscapularis (Rotator Cuff)</h3>
+                    <ul class="muscle-details">
+                        <li class="origin"><span class="label">תחל (Origin)</span>Subscapular fossa of scapula.</li>
+                        <li class="insertion"><span class="label">אחז (Insertion)</span>Lesser tubercle.</li>
+                        <li class="action"><span class="label">פעולה (Action)</span>רוטציה מדיאלית של הכתף וייצוב מפרק הכתף.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Infraspinatus_Suprasipnatus_TeresMinor.png" alt="אינפרספינטוס וטרס מינור" class="card-image">
+                <div class="card-content">
+                    <h3>Infraspinatus & Teres Minor</h3>
+                    <ul class="muscle-details">
+                        <li class="origin"><span class="label">תחל (Origin)</span>Infraspinous fossa / Lateral border</li>
+                        <li class="insertion"><span class="label">אחז (Insertion)</span>Greater tubercle (אחורי)</li>
+                        <li class="action"><span class="label">פעולה (Action)</span>סיבוב חיצוני (External Rotation), ייצוב הכתף.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Biceps brachii.png" alt="דו ראשי" class="card-image">
+                <div class="card-content">
+                    <h3>Biceps Brachii (דו-ראשי)</h3>
+                    <ul class="muscle-details">
+                        <li class="origin"><span class="label">תחל (Origin)</span>Long: Supraglenoid tubercle | Short: Coracoid</li>
+                        <li class="insertion"><span class="label">אחז (Insertion)</span>Radial Tuberosity</li>
+                        <li class="action"><span class="label">פעולה (Action)</span>כפיפת מרפק, סופינציה (Supination).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Triceps Brachii.png" alt="תלת ראשי" class="card-image">
+                <div class="card-content">
+                    <h3>Triceps Brachii (תלת-ראשי)</h3>
+                    <ul class="muscle-details">
+                        <li class="origin"><span class="label">תחל (Origin)</span>Long: Infraglenoid tubercle | Lat/Med: Humerus</li>
+                        <li class="insertion"><span class="label">אחז (Insertion)</span>Olecranon (באולנה)</li>
+                        <li class="action"><span class="label">פעולה (Action)</span>פשיטת מרפק (Extension).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Brachialis.png" alt="ברכיאליס" class="card-image">
+                <div class="card-content">
+                    <h3>Brachialis</h3>
+                    <ul class="muscle-details">
+                        <li class="origin"><span class="label">תחל (Origin)</span>חצי תחתון של ההומרוס (קדמי)</li>
+                        <li class="insertion"><span class="label">אחז (Insertion)</span>Ulnar Tuberosity</li>
+                        <li class="action"><span class="label">פעולה (Action)</span>כפיפת מרפק חזקה (בכל מנח).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Brachioradialis.png" alt="ברכיורדיאליס" class="card-image">
+                <div class="card-content">
+                    <h3>Brachioradialis</h3>
+                    <ul class="muscle-details">
+                        <li class="origin"><span class="label">תחל (Origin)</span>Humerus (לטרלי דיסטלי)</li>
+                        <li class="insertion"><span class="label">אחז (Insertion)</span>Styloid process of Radius</li>
+                        <li class="action"><span class="label">פעולה (Action)</span>כפיפת מרפק (במנח מיד-פוזישן).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="core">
+        <h2 class="section-title">🏋️ שרירי הליבה והבטן</h2>
+        <div class="anatomy-grid">
+            
+            <div class="card">
+                <img src="Rectus abdominis.png" alt="הישר הבטני" class="card-image">
+                <div class="card-content">
+                    <h3>Rectus Abdominis (הישר הבטני)</h3>
+                    <ul class="muscle-details">
+                        <li class="origin"><span class="label">תחל (Origin)</span>Pubic Symphysis / Crest</li>
+                        <li class="insertion"><span class="label">אחז (Insertion)</span>Xiphoid process, צלעות 5-7</li>
+                        <li class="action"><span class="label">פעולה (Action)</span>כפיפת עמוד השדרה (Flexion), סיבוב אגן לאחור (PPT).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="External abdominal oblique.png" alt="אלכסון חיצוני" class="card-image">
+                <div class="card-content">
+                    <h3>External Oblique (אלכסון חיצוני)</h3>
+                    <ul class="muscle-details">
+                        <li class="origin"><span class="label">תחל (Origin)</span>צלעות 5-12 (חיצוני)</li>
+                        <li class="insertion"><span class="label">אחז (Insertion)</span>Iliac Crest, Linea Alba</li>
+                        <li class="action"><span class="label">פעולה (Action)</span>כפיפה, כפיפה צידית, רוטציה לצד הנגדי.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Internal abdominal oblique.png" alt="אלכסון פנימי" class="card-image">
+                <div class="card-content">
+                    <h3>Internal Oblique (אלכסון פנימי)</h3>
+                    <ul class="muscle-details">
+                        <li class="origin"><span class="label">תחל (Origin)</span>Iliac Crest, Thoracolumbar fascia</li>
+                        <li class="insertion"><span class="label">אחז (Insertion)</span>צלעות 10-12, Linea Alba</li>
+                        <li class="action"><span class="label">פעולה (Action)</span>כפיפה, כפיפה צידית, רוטציה לאותו צד.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Transversus abdominis.png" alt="רחב בטני" class="card-image">
+                <div class="card-content">
+                    <h3>Transversus Abdominis (רחב בטני)</h3>
+                    <ul class="muscle-details">
+                        <li class="origin"><span class="label">תחל (Origin)</span>Iliac crest, צלעות 6-12, פאשיה גבית</li>
+                        <li class="insertion"><span class="label">אחז (Insertion)</span>Linea Alba</li>
+                        <li class="action"><span class="label">פעולה (Action)</span>העלאת לחץ תוך-בטני, ייצוב (מחוך טבעי).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Quadratus lumborum.png" alt="מרובע מותני" class="card-image">
+                <div class="card-content">
+                    <h3>Quadratus Lumborum (QL)</h3>
+                    <ul class="muscle-details">
+                        <li class="origin"><span class="label">תחל (Origin)</span>Iliac Crest</li>
+                        <li class="insertion"><span class="label">אחז (Insertion)</span>צלע 12, חוליות L1-L4</li>
+                        <li class="action"><span class="label">פעולה (Action)</span>כפיפה צידית, הרמת אגן (Hike), פשיטת גב.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="lower_body">
+        <h2 class="section-title">🦵 שרירי פלג גוף תחתון</h2>
+        <div class="anatomy-grid">
+            
+            <div class="card">
+                <img src="Iliopsoas.png" alt="איליופסואס" class="card-image">
+                <div class="card-content">
+                    <h3>Iliopsoas (כסל-מותן)</h3>
+                    <ul class="muscle-details">
+                        <li class="origin"><span class="label">תחל (Origin)</span>חוליות T12-L5 / Iliac Fossa</li>
+                        <li class="insertion"><span class="label">אחז (Insertion)</span>Lesser Trochanter (ירך)</li>
+                        <li class="action"><span class="label">פעולה (Action)</span>כפיפת ירך (Hip Flexion).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Gluteus maximus.png" alt="עכוז גדול" class="card-image">
+                <div class="card-content">
+                    <h3>Gluteus Maximus (עכוז גדול)</h3>
+                    <ul class="muscle-details">
+                        <li class="origin"><span class="label">תחל (Origin)</span>Sacrum, Ilium (אחורי)</li>
+                        <li class="insertion"><span class="label">אחז (Insertion)</span>ITB, Gluteal tuberosity</li>
+                        <li class="action"><span class="label">פעולה (Action)</span>פשיטת ירך (Extension), סיבוב חיצוני.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Gluteus medius.png" alt="עכוז בינוני" class="card-image">
+                <div class="card-content">
+                    <h3>Gluteus Medius (עכוז בינוני)</h3>
+                    <ul class="muscle-details">
+                        <li class="origin"><span class="label">תחל (Origin)</span>Ilium (חיצוני)</li>
+                        <li class="insertion"><span class="label">אחז (Insertion)</span>Greater Trochanter</li>
+                        <li class="action"><span class="label">פעולה (Action)</span>הרחקת ירך (Abduction), ייצוב האגן בהליכה.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Gluteus minimus.png" alt="עכוז קטן" class="card-image">
+                <div class="card-content">
+                    <h3>Gluteus Minimus (עכוז קטן)</h3>
+                    <ul class="muscle-details">
+                        <li class="origin"><span class="label">תחל (Origin)</span>Ilium (מתחת ל-Medius)</li>
+                        <li class="insertion"><span class="label">אחז (Insertion)</span>Greater Trochanter</li>
+                        <li class="action"><span class="label">פעולה (Action)</span>הרחקה, סיבוב פנימה.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Rectus femoris.png" alt="ישר ירכי" class="card-image">
+                <div class="card-content">
+                    <h3>Rectus Femoris (ארבע ראשי)</h3>
+                    <ul class="muscle-details">
+                        <li class="origin"><span class="label">תחל (Origin)</span>AIIS (באגן)</li>
+                        <li class="insertion"><span class="label">אחז (Insertion)</span>Tibial Tuberosity (דרך גיד הפיקה)</li>
+                        <li class="action"><span class="label">פעולה (Action)</span>פשיטת ברך + כפיפת ירך.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Hamstrings.png" alt="המסטרינגס" class="card-image">
+                <div class="card-content">
+                    <h3>Hamstrings (דו-ראשי ירכי ועוד)</h3>
+                    <p class="subtitle">כולל: Biceps Femoris, Semitendinosus, Semimembranosus</p>
+                    <ul class="muscle-details">
+                        <li class="origin"><span class="label">תחל (Origin)</span>Ischial Tuberosity (עצם הישיבה)</li>
+                        <li class="insertion"><span class="label">אחז (Insertion)</span>ראש הפיבולה / טיביה</li>
+                        <li class="action"><span class="label">פעולה (Action)</span>כפיפת ברך, פשיטת ירך.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Adductor longus and pectineus.png" alt="מקרבים ארוכים" class="card-image">
+                <div class="card-content">
+                    <h3>Adductor Longus & Pectineus</h3>
+                    <ul class="muscle-details">
+                        <li class="origin"><span class="label">תחל (Origin)</span>Pubis (עצם החיק)</li>
+                        <li class="insertion"><span class="label">אחז (Insertion)</span>Linea Aspera (ירך אחורי)</li>
+                        <li class="action"><span class="label">פעולה (Action)</span>קירוב ירך (Adduction), כפיפה.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="brevis Adductor.png" alt="מקרב קצר" class="card-image">
+                <div class="card-content">
+                    <h3>Adductor Brevis</h3>
+                    <ul class="muscle-details">
+                        <li class="origin"><span class="label">תחל (Origin)</span>Pubis</li>
+                        <li class="insertion"><span class="label">אחז (Insertion)</span>Linea Aspera</li>
+                        <li class="action"><span class="label">פעולה (Action)</span>קירוב ירך.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Gracilis.png" alt="גרסיליס" class="card-image">
+                <div class="card-content">
+                    <h3>Gracilis</h3>
+                    <ul class="muscle-details">
+                        <li class="origin"><span class="label">תחל (Origin)</span>Pubis</li>
+                        <li class="insertion"><span class="label">אחז (Insertion)</span>Tibia (מדיאלי עליון - Pes Anserinus)</li>
+                        <li class="action"><span class="label">פעולה (Action)</span>קירוב ירך, כפיפת ברך.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Gastrocnemius.png" alt="תאומים" class="card-image">
+                <div class="card-content">
+                    <h3>Gastrocnemius (תאומים)</h3>
+                    <ul class="muscle-details">
+                        <li class="origin"><span class="label">תחל (Origin)</span>Femur Condyles (אחורי)</li>
+                        <li class="insertion"><span class="label">אחז (Insertion)</span>Calcaneus (דרך גיד אכילס)</li>
+                        <li class="action"><span class="label">פעולה (Action)</span>כפיפה כפית (Plantarflexion), כפיפת ברך.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Soleus.png" alt="סוליה" class="card-image">
+                <div class="card-content">
+                    <h3>Soleus (סוליה)</h3>
+                    <ul class="muscle-details">
+                        <li class="origin"><span class="label">תחל (Origin)</span>Tibia & Fibula (חלק אחורי)</li>
+                        <li class="insertion"><span class="label">אחז (Insertion)</span>Calcaneus (דרך גיד אכילס)</li>
+                        <li class="action"><span class="label">פעולה (Action)</span>כפיפה כפית (Plantarflexion).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="Tibialis anterior.png" alt="שוקה קדמית" class="card-image">
+                <div class="card-content">
+                    <h3>Tibialis Anterior</h3>
+                    <ul class="muscle-details">
+                        <li class="origin"><span class="label">תחל (Origin)</span>Tibia (חלק קדמי לטרלי)</li>
+                        <li class="insertion"><span class="label">אחז (Insertion)</span>עצם המסרק ה-1, Cuneiform</li>
+                        <li class="action"><span class="label">פעולה (Action)</span>כפיפה גבית (Dorsiflexion), אינברסיה.</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</div>
+
+<footer style="background: var(--dark); color: white; text-align: center; padding: 20px; margin-top: 50px;">
+    <p>מבוסס על חומר הלימוד בקורס אנטומיה - מכון וינגייט</p>
+</footer>
+
+</body>
+</html>
